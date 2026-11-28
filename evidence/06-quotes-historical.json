@@ -1,0 +1,54 @@
+{
+  "recorded_at": "2026-11-28T11:13:40.423Z",
+  "request": "GET https://pro-api.coinmarketcap.com/v5/real-world-assets/quotes/historical?rwa_id=1&interval=daily&count=7&convert=USD",
+  "headers": {
+    "X-CMC_PRO_API_KEY": "***redacted***"
+  },
+  "http_status": 200,
+  "status": {
+    "timestamp": "2026-11-28T11:14:22.969Z",
+    "error_code": "0",
+    "error_message": "",
+    "elapsed": 8,
+    "credit_count": 1
+  },
+  "data_sample": {
+    "rwa_assets": [
+      {
+        "name": "Gold",
+        "symbol": "GOLD",
+        "slug": "gold",
+        "quotes": [
+          {
+            "timestamp": "2026-11-22T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3544.365581725114,
+            "tokenized_market_cap": 4339523332.244786,
+            "tokenized_volume_24h": 314249053.5285921
+          },
+          {
+            "timestamp": "2026-11-23T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3570.623795516247,
+            "tokenized_market_cap": 4372202288.564977,
+            "tokenized_volume_24h": 236442639.78218898
+          },
+          {
+            "timestamp": "2026-11-24T00:00:00.000Z",
+            "convert_id": 2781,
+            "convert_symbol": "USD",
+            "average_tokenized_price": 3615.931350665873,
+            "tokenized_market_cap": 4427003434.283205,
+            "tokenized_volume_24h": 436753946.601954
+          }
+        ],
+        "rwa_id": 1,
+        "asset_type": "commodity",
+        "rwa_rank": 1,
+        "has_tokens": true
+      }
+    ]
+  }
+}

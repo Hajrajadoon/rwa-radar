@@ -1,0 +1,54 @@
+{
+  "recorded_at": "2026-11-28T11:13:38.261Z",
+  "request": "GET https://pro-api.coinmarketcap.com/v5/real-world-assets/map?limit=5&sort=rwa_rank",
+  "headers": {
+    "X-CMC_PRO_API_KEY": "***redacted***"
+  },
+  "http_status": 200,
+  "status": {
+    "timestamp": "2026-11-28T11:14:20.798Z",
+    "error_code": "0",
+    "error_message": "",
+    "elapsed": 16,
+    "credit_count": 0
+  },
+  "data_sample": {
+    "rwa_assets": [
+      {
+        "name": "Gold",
+        "symbol": "GOLD",
+        "slug": "gold",
+        "rwa_id": 1,
+        "asset_type": "commodity",
+        "rwa_rank": 1,
+        "has_tokens": true,
+        "first_historical_data": "2009-09-27T00:00:00.000Z",
+        "last_historical_data": "2026-11-27T19:45:00.000Z"
+      },
+      {
+        "name": "Apple Inc.",
+        "symbol": "AAPL",
+        "slug": "apple",
+        "rwa_id": 3,
+        "asset_type": "stock",
+        "rwa_rank": 2,
+        "has_tokens": true,
+        "first_historical_data": "2003-09-07T04:00:00.000Z",
+        "last_historical_data": "2026-11-27T21:59:00.000Z"
+      },
+      {
+        "name": "Microsoft Corp",
+        "symbol": "MSFT",
+        "slug": "microsoft",
+        "rwa_id": 7,
+        "asset_type": "stock",
+        "rwa_rank": 3,
+        "has_tokens": true,
+        "first_historical_data": "2003-09-07T04:00:00.000Z",
+        "last_historical_data": "2026-11-27T21:59:00.000Z"
+      }
+    ],
+    "total_size": 7811,
+    "has_more": true
+  }
+}

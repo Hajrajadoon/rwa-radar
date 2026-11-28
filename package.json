@@ -1,0 +1,19 @@
+{
+  "name": "rwa-radar",
+  "version": "1.0.0",
+  "description": "Tokenization-spread scanner, issuer explorer and MCP server for real-world assets, powered by the CoinMarketCap API (#BuildwithCMC).",
+  "main": "server.js",
+  "bin": { "rwa-radar-mcp": "mcp/server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DEMO=1 node server.js",
+    "mcp": "node mcp/server.js",
+    "scan": "node scripts/scan.js",
+    "evidence": "node scripts/evidence.js",
+    "test": "node --test test/all.test.js"
+  },
+  "engines": { "node": ">=18.17" },
+  "keywords": ["coinmarketcap", "cmc", "rwa", "real-world-assets", "tokenization", "mcp", "buildwithcmc"],
+  "license": "MIT",
+  "dependencies": {}
+}

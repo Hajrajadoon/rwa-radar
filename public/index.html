@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RWA Radar · Tokenized real-world assets, decoded</title>
+  <meta name="description" content="Live tokenization-spread scanner and issuer explorer for real-world assets, powered by the CoinMarketCap API." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" class="ring" />
+        <circle cx="20" cy="20" r="11" class="ring" />
+        <circle cx="20" cy="20" r="4" class="ring" />
+        <path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" class="sweep" />
+        <circle cx="29" cy="12" r="2.2" class="blip" />
+      </svg>
+      <div>
+        <h1>RWA Radar</h1>
+        <p class="tag">Tokenized real-world assets, decoded</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge">…</span>
+      <span class="chip" title="CMC API credits used by this server session">⚡ <b id="credits">0</b> credits</span>
+      <span class="chip" title="Data refreshed">⟳ <b id="updated">–</b></span>
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="warnings" class="warnings" hidden></div>
+
+    <section class="kpis" id="kpis">
+      <div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card radar-card">
+        <header class="card-h">
+          <div>
+            <h2>The Radar</h2>
+            <p class="sub">Each blip is one real-world asset. Sector = asset class · distance from center = tokenization spread · size = tokenized market cap.</p>
+          </div>
+        </header>
+        <div class="radar-wrap"><svg id="radar" viewBox="0 0 520 520" role="img" aria-label="Radar of tokenized assets"></svg></div>
+        <div id="radarLegend" class="legend"></div>
+      </article>
+
+      <article class="card">
+        <header class="card-h">
+          <div>
+            <h2>Where the value sits</h2>
+            <p class="sub">Tokenized market cap by asset class</p>
+          </div>
+        </header>
+        <div id="typeBars" class="type-bars"></div>
+        <div class="divider"></div>
+        <header class="card-h">
+          <div>
+            <h2>Issuer concentration</h2>
+            <p class="sub" id="hhiNote">Herfindahl–Hirschman index across issuers</p>
+          </div>
+        </header>
+        <div id="hhiGauge" class="gauge"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <header class="card-h">
+        <div>
+          <h2>Tokenization Spread Scanner <span class="pill gold">core signal</span></h2>
+          <p class="sub">Same underlying asset, different issuers, different prices. Buy the cheapest token and sell the richest one to capture the gap. Tokens with under $<span id="minVolLbl">1,000</span> 24h volume, and price anomalies (see below), are excluded.</p>
+        </div>
+        <label class="ctrl">Min 24h vol
+          <select id="minVol">
+            <option value="0">$0</option>
+            <option value="1000" selected>$1k</option>
+            <option value="10000">$10k</option>
+            <option value="100000">$100k</option>
+          </select>
+        </label>
+      </header>
+      <div class="table-wrap">
+        <table id="spreadTable" class="tbl">
+          <thead><tr>
+            <th>Asset</th><th>Class</th><th class="r">Ref price</th><th>Spread</th>
+            <th>Buy (cheapest)</th><th>Sell (richest)</th><th class="r">Capacity 24h</th><th class="r" title="spread × log10(capacity)">Score</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-h">
+        <div>
+          <h2>Data anomaly detector <span class="pill red" id="anomPill">0 flagged</span></h2>
+          <p class="sub">Tokens whose price is more than 20% away from their sibling tokens for the same asset. These are almost never arbitrage. They're quotes in a different unit (gram vs ounce), tokens not adjusted for a stock split, or stale prices. RWA Radar removes them from the spread scanner so the signals above stay clean.</p>
+        </div>
+      </header>
+      <div class="table-wrap">
+        <table id="anomTable" class="tbl">
+          <thead><tr>
+            <th>Asset</th><th>Token</th><th class="r">Token price</th><th class="r">Sibling median</th><th class="r">Ratio</th><th>Likely cause</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-h">
+        <div>
+          <h2>All tokenized assets</h2>
+          <p class="sub">Click any row for price history, every token and issuer, and TradFi listings.</p>
+        </div>
+        <input id="search" class="search" placeholder="Search asset or token… (/)" autocomplete="off" />
+      </header>
+      <div id="typeChips" class="chips"></div>
+      <div class="table-wrap">
+        <table id="assetTable" class="tbl sortable">
+          <thead><tr>
+            <th data-k="mcapRank" class="r">#</th><th data-k="name">Asset</th><th data-k="type">Class</th>
+            <th data-k="price" class="r">Avg token price</th><th data-k="marketCap" class="r">Tokenized mcap</th>
+            <th data-k="volume24h" class="r">24h volume</th><th data-k="tokenCountN" class="r">Tokens</th>
+            <th data-k="issuerCount" class="r">Issuers</th><th data-k="spreadPct" class="r">Spread</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <header class="card-h"><div><h2>Issuer leaderboard</h2><p class="sub">Who is putting the real world on-chain</p></div></header>
+        <div id="issuers" class="issuers"></div>
+      </article>
+      <article class="card">
+        <header class="card-h">
+          <div><h2>Proof of live API <span class="pill blue">CMC Pro API</span></h2><p class="sub">Every real request this server made, with credits and latency. Your key never leaves the server.</p></div>
+        </header>
+        <div id="callLog" class="calllog"></div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      Data: <a href="https://coinmarketcap.com/api/" target="_blank" rel="noopener">CoinMarketCap API</a> · v5 Real-World-Assets endpoints · Built for #BuildwithCMC. Not financial advice: spreads ignore fees, KYC gates, chain bridging and market hours.
+    </footer>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+      <button class="x" id="drawerClose" aria-label="Close">✕</button>
+      <div id="drawerBody"></div>
+    </div>
+  </aside>
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

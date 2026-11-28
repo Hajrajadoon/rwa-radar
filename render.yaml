@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rwa-radar
+    runtime: node
+    plan: free
+    buildCommand: "echo no build needed"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: CMC_API_KEY
+        sync: false

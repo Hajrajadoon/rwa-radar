@@ -1,0 +1,90 @@
+{
+  "recorded_at": "2026-11-28T11:13:37.983Z",
+  "request": "GET https://pro-api.coinmarketcap.com/v5/real-world-assets/assets/list?sort=tokenized_market_cap&sort_dir=desc&limit=5&convert=USD",
+  "headers": {
+    "X-CMC_PRO_API_KEY": "***redacted***"
+  },
+  "http_status": 200,
+  "status": {
+    "timestamp": "2026-11-28T11:14:20.511Z",
+    "error_code": "0",
+    "error_message": "",
+    "elapsed": 10,
+    "credit_count": 1
+  },
+  "data_sample": {
+    "total_size": 7942,
+    "has_more": true,
+    "rwa_assets": [
+      {
+        "name": "Gold",
+        "symbol": "GOLD",
+        "slug": "gold",
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 3646.7148177417084,
+            "tokenized_market_cap": 4468534625.725616,
+            "tokenized_volume_24h": 240672386.1797308,
+            "last_updated": "2026-11-28T11:13:03.000Z"
+          }
+        ],
+        "rwa_id": 1,
+        "asset_type": "commodity",
+        "rwa_rank": 1,
+        "has_tokens": true,
+        "average_tokenized_price": 3646.7148177417084,
+        "tokenized_market_cap": 4468534625.725616,
+        "tokenized_volume_24h": 240672386.1797308,
+        "last_updated": "2026-11-28T11:14:11.000Z"
+      },
+      {
+        "name": "Nvidia Corp",
+        "symbol": "NVDA",
+        "slug": "nvidia",
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 147.33871141698125,
+            "tokenized_market_cap": 418605295.5485983,
+            "tokenized_volume_24h": 181893851.34720883,
+            "last_updated": "2026-11-28T11:13:03.000Z"
+          }
+        ],
+        "rwa_id": 2,
+        "asset_type": "stock",
+        "rwa_rank": 4,
+        "has_tokens": true,
+        "average_tokenized_price": 147.33871141698125,
+        "tokenized_market_cap": 418605295.5485983,
+        "tokenized_volume_24h": 181893851.34720883,
+        "last_updated": "2026-11-28T11:14:11.000Z"
+      },
+      {
+        "name": "SpaceX",
+        "symbol": "SPCX",
+        "slug": "spacex",
+        "quotes": [
+          {
+            "symbol": "USD",
+            "crypto_id": 2781,
+            "average_tokenized_price": 131.7292583553497,
+            "tokenized_market_cap": 312594070.9428565,
+            "tokenized_volume_24h": 67576591.82652985,
+            "last_updated": "2026-11-28T11:13:03.000Z"
+          }
+        ],
+        "rwa_id": 9,
+        "asset_type": "stock",
+        "rwa_rank": 9,
+        "has_tokens": true,
+        "average_tokenized_price": 131.7292583553497,
+        "tokenized_market_cap": 312594070.9428565,
+        "tokenized_volume_24h": 67576591.82652985,
+        "last_updated": "2026-11-28T11:14:11.000Z"
+      }
+    ]
+  }
+}
