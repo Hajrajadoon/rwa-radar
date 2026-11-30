@@ -214,7 +214,15 @@ test('HTTP server serves API + static and blocks traversal', async () => {
   try {
     const o = await (await fetch(`${base}/api/overview`)).json();
     assert.ok(o.data.kpis.totalMarketCap > 0);
-    assert.equal((await fetch(`${base}/`)).status, 200);
+    const home = await fetch(`${base}/`);
+    assert.equal(home.status, 200);
+    assert.match(await home.text(), /One asset\./);
+    const app = await fetch(`${base}/app.html`);
+    assert.equal(app.status, 200);
+    assert.match(await app.text(), /Tokenization Spread Scanner/);
+    for (const f of ['landing.js', 'landing.css', 'app.js', 'styles.css', 'logo.svg', 'logo-mark.svg', 'favicon.svg']) {
+      assert.equal((await fetch(`${base}/${f}`)).status, 200, f);
+    }
     assert.equal((await fetch(`${base}/api/asset`)).status, 400);
     assert.equal((await fetch(`${base}/api/asset?symbol=NOPE`)).status, 404);
     assert.notEqual((await fetch(`${base}/%2e%2e/package.json`)).status, 200);

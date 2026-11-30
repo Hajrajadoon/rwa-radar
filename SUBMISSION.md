@@ -1,4 +1,8 @@
-# Submission kit: what YOU still need to do (about 3–4 hours total)
+# Submission kit
+
+**Live site:** https://rwa-radar.onrender.com · **Dashboard:** https://rwa-radar.onrender.com/app.html · **Repo:** https://github.com/Hajrajadoon/rwa-radar
+
+## Original plan: what YOU still need to do (about 3–4 hours total)
 
 Deadline: **Wed 9 Dec 2026, 23:59 UTC** (Thu 10 Dec, 04:59 Pakistan time). Aim to submit by **3 Dec**.
 
@@ -54,7 +58,7 @@ Upload to YouTube (unlisted is fine).
 - Endpoints used: copy the endpoints table from README.md
 - Evidence: link `evidence/README.md` in your repo plus the screenshot
 - API feedback: copy "What the API made possible, and where it got in the way" from README.md
-- Links: GitHub repo, Render URL, YouTube video, tweet
+- Links: GitHub repo (https://github.com/Hajrajadoon/rwa-radar), live site (https://rwa-radar.onrender.com), YouTube video, tweet
 
 **X/Twitter post** (required, post AFTER the BUIDL page exists so you can link it):
 
