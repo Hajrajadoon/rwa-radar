@@ -264,3 +264,12 @@ test('env loader: empty duplicate key, BOM, CRLF, UTF-16, quotes, export', () =>
   assert.equal(parseEnv(decode(u16)).CMC_API_KEY, 'wide');
   assert.equal(parseEnv(decode(Buffer.from('CMC_API_KEY=nobom', 'utf16le'))).CMC_API_KEY, 'nobom');
 });
+
+test('anomaly: 19% stale quote (live TQQQX case) is filtered at the 10% default', () => {
+  const a = normalizeAsset(rawAsset({ symbol: 'TQQQ', average_tokenized_price: 49.976, quotes: [], tokens: [
+    tok('TQQQon', 'Ondo', 50.503), tok('TQQQB', 'bStocks', 49.9), tok('TQQQX', 'Backed', 40.669), tok('rTQQQ', 'Reality', 50.1),
+  ] }));
+  const s = computeSpread(a);
+  assert.deepEqual(s.outliers.map((o) => o.symbol), ['TQQQX']);
+  assert.ok(s.spreadPct < 2, `expected clean spread < 2%, got ${s.spreadPct}`);
+});

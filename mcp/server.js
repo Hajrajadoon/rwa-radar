@@ -75,9 +75,9 @@ const TOOLS = [
       'List tokens whose price disagrees with sibling tokens of the same real-world asset by more than a threshold, with the likely cause (gram vs ounce unit mismatch, unadjusted stock split, stale quote). Use this to sanity-check RWA prices before trusting them.',
     inputSchema: {
       type: 'object',
-      properties: { max_deviation_pct: { type: 'number', default: 20 }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 } },
+      properties: { max_deviation_pct: { type: 'number', default: 10 }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 } },
     },
-    run: async ({ max_deviation_pct = 20, limit = 20 }) => {
+    run: async ({ max_deviation_pct = 10, limit = 20 }) => {
       const o = await service.overview({ maxDeviationPct: max_deviation_pct });
       return {
         mode: o.mode,

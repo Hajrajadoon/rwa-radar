@@ -19,7 +19,7 @@ Nobody shows you the gap. A trader holding `TSLAx` has no idea whether `TSLAon` 
 | Feature | What you get |
 |---|---|
 | **Tokenization Spread Scanner** | For every asset with 2+ tokens: the cheapest token to buy, the richest to sell, the % spread, and the 24h volume of the thinner leg (how much you can actually capture). Illiquid tokens are filtered out with a configurable threshold. |
-| **Data anomaly detector** | Real CMC data contains tokens priced per gram next to tokens priced per ounce, tokens not adjusted for stock splits, and stale quotes. Without filtering, they show up as fake "3000% spreads". RWA Radar compares each token with the median of its siblings, flags anything more than 20% away, explains the likely cause (unit mismatch, ~10× split, stale), and keeps it out of the scanner. |
+| **Data anomaly detector** | Real CMC data contains tokens priced per gram next to tokens priced per ounce, tokens not adjusted for stock splits, and stale quotes. Without filtering, they show up as fake "3000% spreads". RWA Radar compares each token with the median of its siblings, flags anything more than 10% away, explains the likely cause (unit mismatch, ~10× split, stale), and keeps it out of the scanner. |
 | **The Radar** | A live radar plot of the whole RWA market. Sector = asset class, distance from center = spread, blip size = tokenized market cap. Wide-spread outliers stand out at a glance. |
 | **Asset deep-dive** | 30-day price history, every token with its issuer and its deviation from the average, TradFi listings and the asset description. |
 | **Issuer leaderboard + concentration** | Market share per issuer and a Herfindahl–Hirschman index showing how concentrated tokenization is. |
@@ -34,7 +34,7 @@ Nobody shows you the gap. A trader holding `TSLAx` has no idea whether `TSLAon` 
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/rwa-radar && cd rwa-radar
+git clone https://github.com/Hajrajadoon/rwa-radar && cd rwa-radar
 cp .env.example .env          # paste your CMC API key into .env
 npm start                     # → http://localhost:3000
 ```
@@ -113,7 +113,7 @@ lib/demo.js        illustrative fixtures for keyless demo mode
 test/              node:test suite
 ```
 
-**How the spread is calculated.** For each asset, a reference price is taken: the median of all its tokens (or CMC's `average_tokenized_price` when there are only 2). Tokens more than 20% from it are flagged as anomalies and dropped. The remaining tokens with at least `minVolume` 24h volume are compared. `spread = (max − min) / min`. `capacity = min(volume_buy_leg, volume_sell_leg)`. `score = spread × log10(1 + capacity)`, which ranks spreads you can actually trade above spreads on dust.
+**How the spread is calculated.** For each asset, a reference price is taken: the median of all its tokens (or CMC's `average_tokenized_price` when there are only 2). Tokens more than 10% from it are flagged as anomalies and dropped. The remaining tokens with at least `minVolume` 24h volume are compared. `spread = (max − min) / min`. `capacity = min(volume_buy_leg, volume_sell_leg)`. `score = spread × log10(1 + capacity)`, which ranks spreads you can actually trade above spreads on dust.
 
 ---
 

@@ -21,7 +21,7 @@ Deadline: **Wed 9 Dec 2026, 23:59 UTC** (Thu 10 Dec, 04:59 Pakistan time). Aim t
 1. Create a **public** GitHub repo called `rwa-radar` and push:
    ```bash
    git init && git add . && git commit -m "RWA Radar: CMC RWA spread scanner + MCP server"
-   git branch -M main && git remote add origin https://github.com/<you>/rwa-radar.git && git push -u origin main
+   git branch -M main && git remote add origin https://github.com/Hajrajadoon/rwa-radar.git && git push -u origin main
    ```
    Check that `.env` is **NOT** in the repo (it's gitignored). A leaked key costs code-quality points.
 2. Commit the `evidence/` folder (it has no key in it).
