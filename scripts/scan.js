@@ -19,6 +19,7 @@ const service = new RwaService();
 const alerted = new Map(); // rwaId -> last alerted spread, avoids spamming
 
 const pad = (s, n, right) => (right ? String(s).padStart(n) : String(s).padEnd(n));
+const px = (v) => (v == null ? '-' : Number(v).toFixed(v < 10 ? 4 : 2));
 const usd = (v) => (v == null ? '-' : '$' + Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(v));
 
 async function notify(text) {
@@ -42,7 +43,7 @@ async function scan() {
   for (const s of rows.slice(0, 15)) {
     console.log(
       pad(s.symbol, 10) + pad(s.spreadPct.toFixed(2) + '%', 9, true) + '   ' +
-      pad(`${s.buy.symbol} @ ${s.buy.price}`, 26) + pad(`${s.sell.symbol} @ ${s.sell.price}`, 26) + pad(usd(s.capacity24h), 10, true)
+      pad(`${s.buy.symbol} @ ${px(s.buy.price)}`, 26) + pad(`${s.sell.symbol} @ ${px(s.sell.price)}`, 26) + pad(usd(s.capacity24h), 10, true)
     );
   }
   if (!rows.length) console.log('  (no multi-issuer assets above liquidity threshold)');
@@ -52,7 +53,7 @@ async function scan() {
     const prev = alerted.get(s.rwaId);
     if (prev !== undefined && Math.abs(prev - s.spreadPct) < 0.25) continue;
     alerted.set(s.rwaId, s.spreadPct);
-    const msg = `🛰 RWA Radar: ${s.name} (${s.symbol}) spread ${s.spreadPct.toFixed(2)}%\nBuy ${s.buy.symbol} (${s.buy.issuer}) @ $${s.buy.price}\nSell ${s.sell.symbol} (${s.sell.issuer}) @ $${s.sell.price}\nThin-leg 24h volume ${usd(s.capacity24h)}`;
+    const msg = `🛰 RWA Radar: ${s.name} (${s.symbol}) spread ${s.spreadPct.toFixed(2)}%\nBuy ${s.buy.symbol} (${s.buy.issuer}) @ $${px(s.buy.price)}\nSell ${s.sell.symbol} (${s.sell.issuer}) @ $${px(s.sell.price)}\nThin-leg 24h volume ${usd(s.capacity24h)}`;
     const sent = await notify(msg);
     console.log(sent ? `  🔔 alert sent for ${s.symbol}` : `  🔔 ${s.symbol} crossed ${alertAt}% (configure a webhook to push this)`);
   }
